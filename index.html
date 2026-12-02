@@ -115,17 +115,6 @@ button:disabled { cursor: default; opacity: 0.45; }
 .topbar .ghost-btn:hover, .topbar .icon-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; box-shadow: none; }
 .mobile-only { display: none; }
 
-/* Signed-in user */
-.user-chip { display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 5px 0 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); }
-.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: var(--navy); background: linear-gradient(180deg, #fff, #dfe6ee); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
-.user-chip .user-name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-.user-chip .signout { height: 28px; padding: 0 11px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.user-chip .signout:hover { background: rgba(255, 255, 255, 0.26); }
-.small-modal { width: min(480px, 100%); text-align: center; }
-.small-modal .lead { margin-inline: auto; }
-.modal-foot.center { justify-content: center; }
-.gate-logo { height: 74px; }
-
 /* ---------- Panels ---------- */
 .panel {
   position: fixed; top: calc(var(--top) + var(--gap)); bottom: var(--gap); border-radius: var(--radius);
@@ -342,9 +331,6 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
 .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
 .check { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--navy); }
-.checks { display: grid; gap: 8px; }
-.check.soft { font-weight: 500; font-size: 13px; color: var(--muted); }
-.check.soft input { width: 16px; height: 16px; }
 .steps { gap: 12px !important; font-size: 14.5px !important; }
 .steps b { color: var(--ink); }
 .close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; display: grid; place-items: center; }
@@ -365,9 +351,6 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
   .tabs button { padding: 8px 9px; }
   #tableFilter { min-width: 70px; }
   .drawer-head { gap: 7px; }
-}
-@media (max-width: 1180px) {
-  .user-chip .user-name { display: none; }
 }
 @media (max-width: 920px) {
   :root { --top: 56px; }
@@ -417,11 +400,6 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
       <button class="icon-btn mobile-only" id="toggleInsights" title="Results" aria-label="Results">
         <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
       </button>
-      <div class="user-chip" id="userChip" hidden>
-        <span class="avatar" id="userInitials"></span>
-        <span class="user-name" id="userName"></span>
-        <button class="signout" id="signOutBtn" title="Sign out">Sign out</button>
-      </div>
       <button class="ghost-btn" id="helpBtn">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>
         <span>How to use</span>
@@ -468,7 +446,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
 
   <!-- Right: results -->
   <aside class="panel right glass" id="insightsPanel">
-    <div class="sel-head is-empty">
+    <div class="sel-head">
       <div>
         <p class="eyebrow" id="selKind">No selection</p>
         <h2 id="selTitle">Pick an area on the map</h2>
@@ -557,34 +535,11 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
         <ol id="noticeList"></ol>
       </div>
       <div class="modal-foot">
-        <div class="checks">
-          <label class="check"><input type="checkbox" id="ackBox" /><span>I acknowledge and accept</span></label>
-          <label class="check soft"><input type="checkbox" id="keepBox" checked /><span>Keep me signed in</span></label>
-        </div>
+        <label class="check"><input type="checkbox" id="ackBox" /><span>I acknowledge and accept</span></label>
         <button class="primary-btn" id="enterBtn" disabled>Enter the map
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- Sign-in cancelled -->
-  <div class="modal-back" id="signInGate" hidden>
-    <div class="modal small-modal">
-      <img class="modal-logo gate-logo" alt="PASA" data-logo="color" />
-      <h1>Sign in to continue</h1>
-      <p class="lead">Atlas Pro uses your district's private data. Sign in with the ArcGIS account PASA provided to you.</p>
-      <div class="modal-foot center"><button class="primary-btn" id="signInBtn">Sign in</button></div>
-    </div>
-  </div>
-
-  <!-- No access -->
-  <div class="modal-back" id="noAccess" hidden>
-    <div class="modal small-modal">
-      <img class="modal-logo gate-logo" alt="PASA" data-logo="color" />
-      <h1>No access to this data</h1>
-      <p class="lead">The account <b id="naUser"></b> doesn't have access to this district's data. Sign in with a different account, or contact your PASA representative.</p>
-      <div class="modal-foot center"><button class="primary-btn" id="naSignOut">Sign in with a different account</button></div>
     </div>
   </div>
 
@@ -617,11 +572,6 @@ window.ATLAS_CONFIG = {
   logoUrl: "https://www.arcgis.com/sharing/rest/content/items/2be36a6eb2b04a0c906f223bd5e87586/resources/images/widget_3/1774389240816.png",
   logoColorUrl: "https://www.arcgis.com/sharing/rest/content/items/aa2bdde2f1334d5bb1702e93fe168a34/resources/images/widget_36/1774637687752.jpg",
   websiteUrl: "https://www.pasatx.com/",
-
-  // Sign-in. With secured: true, users must sign in with an ArcGIS Online
-  // account that has access to the layers below (shared through a group).
-  secured: true,
-  portalUrl: "https://www.arcgis.com",
   basemap: "hybrid", // hybrid | topo-vector | streets-navigation-vector
 
   // Starting view (Web Mercator), same as the Experience Builder map.
@@ -638,7 +588,7 @@ window.ATLAS_CONFIG = {
 
   layers: {
     students: {
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/0",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/0",
       title: "Students",
       style: { color: [255, 0, 0, 1], size: 5.25, outline: [0, 0, 0, 1], outlineWidth: 0.7 },
       minScale: 50307,
@@ -656,7 +606,7 @@ window.ATLAS_CONFIG = {
       ]
     },
     addresses: {
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/1",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/1",
       title: "Addresses",
       style: { color: [255, 247, 20, 0.3], size: 8.25, outline: [0, 0, 0, 0.5], outlineWidth: 0.525 },
       minScale: 50307,
@@ -675,9 +625,8 @@ window.ATLAS_CONFIG = {
     areas: [
       {
         key: "developments", title: "Developments", short: "Development",
-        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/2",
+        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Developments/FeatureServer/0",
         nameField: "Name", visible: true,
-        opacity: 0.3, // 70% transparent, same as the original developments layer
         // Styled by Class + Phase, matching the Experience Builder map.
         // Each class: values ("Class,Phase"), fill, optional hatch / pattern, outline.
         classes: [
@@ -703,13 +652,13 @@ window.ATLAS_CONFIG = {
           park: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAC3ElEQVR42u2cW7KCMBBEQ8qdyXZ0MW5H9pb7xS2I5DGZ6cFH58cqxRzIc5I0PaWU0n2Zw5oe8xLuyxwe8xIkaf3PNq81v+01HhxXXjpIt+d194lKXhwkL5ZqbfuZl35+zUhCcGrXoXhTSikhutD6u7TLjHJqXRnJu4y2oKOMtzdwdDPvzBnlTfkkoqnFo4Eb0VpaHE/edHteU6kWNcDeLmLNceeVZiXJTNU7u3lxPHniSUQTl30CR8yT1gQyZvPiWPJiz8CZ14TlrOfJQfBib+CZN2Orh/PiwHi1QbLWrEvNvjbwenE8edPteU2axXZrKZXXKoqzHeA9ef8FaLEMkhSqNecsXjWM6S2YfKmDqgAtB8GLpUxKs9P621GG0kHYi4PkvbTAVhfYBpi1ta62q1lx4DwGyLq0m0SQC3v0BkJrewvFi5JdXWlgOvL9KOcxL9WxCsULvYFkK7Bc/yfZKfHgoHlBOq70fKcZd0Y5o1wtrxkHWkb0SI4kPrTkHRZgrd9bFqIXB8m7jJ41SOKvnkNvLecsXhjZ6rbe1kcejqN5sba8Gd3+Lh1ae3C8eSaBdGkAtz4Za3GsA/cuHnUxhtoY6mLkPNGx5oh+RLM/KNWpnMG7UBej45nuxvyaLqYoLqIuRpCoi9HxVNqYn9fF9GhjqIup5xGpi9Hx4jfpYlrXQ56LuhgdbyfxRehHrDdK30kXswukUfoR69cQpA+M5hXDGOpi+niRuhgdb9cCqYuR89RjoDSqR3FKMR6aZyKwHJ3B0BwPXkTrRzx1KqfwqIvR8QJaP+KpUzmDV40DrV6X99KpSCMAC16XxJe6mNCnjYHpR7x0Kifw1G9r/npShTHS6d+b48GLnkKcbxQYvZwLWwtxThH8ePJovEPjnUDjHRrv0HiHxjs03gk03qHxDo13KDCi8Q6Nd2i8Q+MdGu/QeIfGOzTeofEOBUY03qHxDo13aLxDgRGNd6C8P4dbIrNOuQw6AAAAAElFTkSuQmCC"
         },
         labels: {
-          field: "Name", minScale: 23327, haloSize: 2.25,
+          field: "Name", minScale: 23327,
           where: "Class IN ('Subdivision','Apartment','Senior MF','Townhome','RV','MHC','Condo','Senior SF')"
         }
       },
       {
         key: "elementary", title: "Elementary zones", short: "Elementary zone",
-        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/3",
+        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/3",
         nameField: "DisplayName", idField: "ESAZID", studentField: "ESAZID", zoneTab: "Elementary", levels: ["Early Education", "Elementary"], levelLabel: "elementary",
         visible: false, zoneGroup: true,
         style: { fill: [76, 201, 240, 0.08], outline: [76, 201, 240, 1], width: 2 },
@@ -717,7 +666,7 @@ window.ATLAS_CONFIG = {
       },
       {
         key: "middle", title: "Middle zones", short: "Middle zone",
-        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/4",
+        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/4",
         nameField: "DisplayName", idField: "MSAZID", studentField: "MSAZID", zoneTab: "Middle", levels: ["Middle"], levelLabel: "middle school",
         visible: false, zoneGroup: true,
         style: { fill: [122, 229, 130, 0.08], outline: [122, 229, 130, 1], width: 2 },
@@ -725,7 +674,7 @@ window.ATLAS_CONFIG = {
       },
       {
         key: "high", title: "High zones", short: "High zone",
-        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/5",
+        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/5",
         nameField: "DisplayName", idField: "HSAZID", studentField: "HSAZID", zoneTab: "High", levels: ["High"], levelLabel: "high school",
         visible: false, zoneGroup: true,
         style: { fill: [255, 111, 181, 0.08], outline: [255, 111, 181, 1], width: 2 },
@@ -733,7 +682,7 @@ window.ATLAS_CONFIG = {
       },
       {
         key: "planning", title: "Planning units", short: "Planning unit",
-        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/6",
+        url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/6",
         nameField: "PU", namePrefix: "Planning unit ",
         visible: false,
         style: { fill: [255, 255, 255, 0.02], outline: [255, 255, 255, 0.9], width: 1.2, dash: true },
@@ -742,7 +691,7 @@ window.ATLAS_CONFIG = {
     ],
 
     boundary: {
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/7",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/7",
       title: "District boundary",
       style: { outline: [255, 255, 0, 1], width: 2.75 }
     },
@@ -771,13 +720,9 @@ require([
   "esri/widgets/Home",
   "esri/widgets/Zoom",
   "esri/widgets/Sketch/SketchViewModel",
-  "esri/core/reactiveUtils",
-  "esri/identity/IdentityManager",
-  "esri/portal/Portal"
-], function (EsriMap, MapView, FeatureLayer, GraphicsLayer, Graphic, Extent, Search, Home, Zoom, SketchViewModel, reactiveUtils, esriId, Portal) {
+  "esri/core/reactiveUtils"
+], function (EsriMap, MapView, FeatureLayer, GraphicsLayer, Graphic, Extent, Search, Home, Zoom, SketchViewModel, reactiveUtils) {
   "use strict";
-  // The ArcGIS loader does not run async callbacks, so the app runs inside this async function.
-  (async function () {
 
   const C = window.ATLAS_CONFIG;
   const L = C.layers;
@@ -797,16 +742,13 @@ require([
   };
   setImg($("logo"), C.logoUrl);
   setImg($("welcomeLogo"), C.logoColorUrl || C.logoUrl);
-  document.querySelectorAll('[data-logo="color"]').forEach((img) => setImg(img, C.logoColorUrl || C.logoUrl));
   $("noticeList").innerHTML = (C.notices || []).map((n) => "<li>" + esc(n) + "</li>").join("");
   if (!(C.notices || []).length) $("noticeBlock").hidden = true;
 
   // The welcome screen shows on every load and reload.
   $("ackBox").checked = false;
   $("ackBox").addEventListener("change", (e) => ($("enterBtn").disabled = !e.target.checked));
-  const entered = new Promise((resolve) => {
-    $("enterBtn").addEventListener("click", () => { $("welcome").hidden = true; resolve(); });
-  });
+  $("enterBtn").addEventListener("click", () => { $("welcome").hidden = true; });
   $("helpBtn").addEventListener("click", () => ($("help").hidden = false));
   $("helpClose").addEventListener("click", () => ($("help").hidden = true));
   $("help").addEventListener("click", (e) => { if (e.target.id === "help") $("help").hidden = true; });
@@ -829,80 +771,6 @@ require([
   function busy(on) {
     busyCount = Math.max(0, busyCount + (on ? 1 : -1));
     $("progress").classList.toggle("on", busyCount > 0);
-  }
-
-  /* ---------------- Sign-in ---------------- */
-  const STORE = "atlasPro.session";
-  const sharingUrl = (C.portalUrl || "https://www.arcgis.com") + "/sharing";
-  let currentUser = null;
-
-  // Remember the sign-in in this browser for up to 2 weeks ("Keep me signed in"),
-  // or only for this tab when that box is unticked.
-  esriId.tokenValidity = 20160; // minutes = 14 days (the ArcGIS Online maximum)
-  const store = {
-    get(k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v, keep) {
-      try {
-        (keep ? localStorage : sessionStorage).setItem(k, v);
-        (keep ? sessionStorage : localStorage).removeItem(k);
-      } catch (e) { /* storage unavailable */ }
-    },
-    clear(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
-  };
-  const KEEP = "atlasPro.keepSignedIn";
-  let keep = true;
-  try { keep = localStorage.getItem(KEEP) !== "0"; } catch (e) { /* ignore */ }
-  $("keepBox").checked = keep;
-  $("keepBox").addEventListener("change", (e) => {
-    keep = e.target.checked;
-    try { localStorage.setItem(KEEP, keep ? "1" : "0"); } catch (err) { /* ignore */ }
-    const saved = store.get(STORE);
-    if (saved) store.set(STORE, saved, keep);
-  });
-
-  // Restore a saved sign-in if it hasn't expired.
-  try {
-    const saved = JSON.parse(store.get(STORE) || "null");
-    if (saved && saved.credentials) {
-      saved.credentials = saved.credentials.filter((c) => !c.expires || c.expires > Date.now() + 60000);
-      if (saved.credentials.length) esriId.initialize(saved);
-      else store.clear(STORE);
-    }
-  } catch (e) { store.clear(STORE); }
-  esriId.on("credential-create", () => store.set(STORE, JSON.stringify(esriId.toJSON()), keep));
-
-  function signOut() {
-    esriId.destroyCredentials();
-    store.clear(STORE);
-    location.reload();
-  }
-  $("signOutBtn").addEventListener("click", signOut);
-  $("naSignOut").addEventListener("click", signOut);
-
-  async function signIn() {
-    for (;;) {
-      try {
-        const portal = new Portal({ url: C.portalUrl || "https://www.arcgis.com", authMode: "immediate" });
-        await portal.load();
-        return portal.user;
-      } catch (e) {
-        // Sign-in was cancelled: wait for the user to try again.
-        $("signInGate").hidden = false;
-        await new Promise((resolve) => $("signInBtn").addEventListener("click", resolve, { once: true }));
-        $("signInGate").hidden = true;
-      }
-    }
-  }
-
-  await entered;
-  if (C.secured) {
-    currentUser = await signIn();
-    if (currentUser) {
-      $("userName").textContent = currentUser.fullName || currentUser.username;
-      $("userInitials").textContent = (currentUser.fullName || currentUser.username || "?")
-        .split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-      $("userChip").hidden = false;
-    }
   }
 
   /* ---------------- Layers ---------------- */
@@ -967,7 +835,7 @@ require([
       where: a.labels.where || null,
       labelPlacement: "always-horizontal",
       minScale: a.labels.minScale || 0,
-      symbol: { type: "text", color: [247, 247, 247, 1], haloColor: [38, 38, 38, 1], haloSize: a.labels.haloSize || 1.5, font: { size: 10 } }
+      symbol: { type: "text", color: [247, 247, 247, 1], haloColor: [38, 38, 38, 1], haloSize: 1.5, font: { size: 10 } }
     }] : null;
     const renderer = a.classes ? classRenderer(a) : {
       type: "simple",
@@ -975,7 +843,6 @@ require([
     };
     a.layer = new FeatureLayer({
       url: a.url, title: a.title, outFields: ["*"], popupEnabled: false, visible: !!a.visible,
-      opacity: a.opacity == null ? 1 : a.opacity,
       renderer: renderer,
       labelingInfo: lab,
       labelsVisible: !!lab
@@ -1052,21 +919,8 @@ require([
     } catch (e) { console.warn(e); }
   });
 
-  // Access check: if the signed-in account can't open the district's data, say so clearly.
-  studentsL.load().catch((e) => {
-    console.error(e);
-    const msg = String((e && (e.message || e.name)) || "");
-    const denied = /not.?authori[sz]ed|permission|403|499|access/i.test(msg) ||
-      (e && e.details && [403, 498, 499].indexOf(e.details.httpStatus) !== -1);
-    if (C.secured && denied) {
-      $("naUser").textContent = currentUser ? (currentUser.username) : "this account";
-      $("noAccess").hidden = false;
-    } else {
-      toast("Could not load the district data.");
-    }
-  });
   map.layers.forEach((ly) => {
-    if (ly.type === "feature" && ly !== studentsL) ly.load().catch((e) => { console.error(ly.title, e); });
+    if (ly.type === "feature") ly.load().catch((e) => { console.error(ly.title, e); toast("Could not load " + ly.title + "."); });
   });
 
   /* ---------------- Zone name lookups ---------------- */
@@ -1643,7 +1497,6 @@ require([
 
   renderAll();
   window.atlas = { view, state, map };
-  })().catch((e) => { console.error(e); });
 });
 
 </script>
