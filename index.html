@@ -120,21 +120,24 @@ button:disabled { cursor: default; opacity: 0.45; }
   position: fixed; top: calc(var(--top) + var(--gap)); bottom: var(--gap); border-radius: var(--radius);
   z-index: 10; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(45, 58, 74, 0.2) transparent;
 }
-.panel.left { left: var(--gap); width: var(--left-w); display: flex; flex-direction: column; padding: 4px 0; }
+.panel.left {
+  left: var(--gap); width: var(--left-w); display: flex; flex-direction: column; padding: 4px 0;
+  overflow-y: hidden;
+}
 .panel.right { right: var(--gap); width: var(--right-w); padding: 18px 18px 20px; }
-.panel section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.panel section { padding: 10px 16px; border-bottom: 1px solid var(--line-2); }
 .panel section:last-child { border-bottom: 0; }
 .panel section.grow { flex: 1; }
-h3 { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+h3 { margin: 0 0 7px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
 h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .hint { margin: 10px 2px 0; color: var(--dim); font-size: 12.5px; line-height: 1.45; }
 
 /* Select by: vertical list */
-.select-list { display: grid; gap: 4px; }
+.select-list { display: grid; gap: 3px; }
 .select-list button {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
   border: 1px solid transparent; background: transparent; border-radius: 12px;
-  padding: 9px 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); transition: all .15s;
+  padding: 6px 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); transition: all .15s;
 }
 .select-list button:hover { background: rgba(45, 58, 74, 0.05); color: var(--ink); }
 .select-list .radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(45, 58, 74, 0.28); flex: none; display: grid; place-items: center; background: #fff; transition: all .15s; }
@@ -158,23 +161,23 @@ h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 }
 .seg.tiny button { padding: 4px 11px; font-size: 11.5px; }
 .seg.one-line { flex-wrap: nowrap; gap: 5px; }
-.seg.one-line button { flex: 1 1 auto; padding: 7px 8px; white-space: nowrap; }
+.seg.one-line button { flex: 1 1 auto; padding: 6px 8px; white-space: nowrap; }
 
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .tool {
-  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 11px 0 9px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 6px;
   border-radius: 13px; border: 1px solid var(--line-2); background: linear-gradient(180deg, #fff, #f3f6f9);
   color: var(--muted); font-size: 12px; font-weight: 700; transition: all .15s;
   box-shadow: 0 1px 2px rgba(20, 32, 48, 0.06), inset 0 1px 0 #fff;
 }
-.tool svg { width: 20px; height: 20px; }
+.tool svg { width: 18px; height: 18px; }
 .tool:hover { color: var(--ink); border-color: rgba(45, 58, 74, 0.3); }
 .tool.active {
   color: #fff; border-color: var(--navy); background: linear-gradient(180deg, #3e5068, var(--navy));
   box-shadow: 0 8px 18px -6px rgba(45, 58, 74, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-.switch { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.switch { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .switch small { color: var(--dim); font-weight: 500; }
 .switch input { position: absolute; opacity: 0; }
 .track { width: 36px; height: 21px; border-radius: 99px; background: rgba(45, 58, 74, 0.18); position: relative; transition: background .15s; flex: none; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12); }
@@ -183,9 +186,9 @@ h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .switch input:checked + .track .knob { transform: translateX(15px); }
 .switch input:focus-visible + .track { outline: 2px solid var(--select); outline-offset: 2px; }
 
-.layer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.layer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .layer-list li label {
-  display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
   font-size: 13px; font-weight: 600; color: var(--ink); transition: background .12s;
 }
 .layer-list li label:hover { background: rgba(45, 58, 74, 0.05); }
@@ -293,7 +296,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
 .tooltip {
   position: fixed; z-index: 40; pointer-events: none; padding: 7px 11px; border-radius: 10px;
   background: rgba(45, 58, 74, 0.94); color: #fff; font-size: 12.5px; font-weight: 600;
-  opacity: 0; transform: translate(14px, 14px); transition: opacity .12s; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, calc(-100% - 14px)); transition: opacity .12s; white-space: nowrap;
   box-shadow: 0 10px 24px -6px rgba(10, 18, 28, 0.45); backdrop-filter: blur(6px);
 }
 .tooltip.on { opacity: 1; }
@@ -417,7 +420,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
     </section>
 
     <section>
-      <h3>Tool</h3>
+      <h3>Selection Type</h3>
       <div class="tools" id="toolRow">
         <button data-tool="click" class="tool active" title="Click a shape">
           <svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span>Click</span>
@@ -434,7 +437,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
     </section>
 
     <section class="grow">
-      <h3>Layers</h3>
+      <h3>Layers Visibility</h3>
       <ul class="layer-list" id="layerList"></ul>
     </section>
 
@@ -506,9 +509,9 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
         <button data-t="addresses">Addresses <em id="tAddresses">0</em></button>
       </div>
       <input type="search" id="tableFilter" placeholder="Filter records" />
-      <button class="ghost-btn small" id="copyBtn" title="Copy summary" disabled>
+      <button class="ghost-btn small" id="copyBtn" title="Copy table" disabled>
         <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
-        <span>Copy summary</span>
+        <span>Copy table</span>
       </button>
       <button class="primary-btn small" id="exportBtn" title="Export CSV" disabled>
         <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
@@ -624,7 +627,7 @@ window.ATLAS_CONFIG = {
     // Areas a user can click to select what is inside them.
     areas: [
       {
-        key: "developments", title: "Developments", short: "Development",
+        key: "developments", title: "Developments", short: "Development", hintWord: "area",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Developments/FeatureServer/0",
         nameField: "Name", visible: true,
         // Styled by Class + Phase, matching the Experience Builder map.
@@ -657,36 +660,36 @@ window.ATLAS_CONFIG = {
         }
       },
       {
-        key: "elementary", title: "Elementary zones", short: "Elementary zone",
+        key: "elementary", title: "Elementary School Zones", short: "Elementary School zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/3",
         nameField: "DisplayName", idField: "ESAZID", studentField: "ESAZID", zoneTab: "Elementary", levels: ["Early Education", "Elementary"], levelLabel: "elementary",
         visible: false, zoneGroup: true,
-        style: { fill: [76, 201, 240, 0.08], outline: [76, 201, 240, 1], width: 2 },
-        labels: { field: "ESAZ", minScale: 160000 }
+        style: { fill: [0, 0, 0, 0.02], outline: [15, 15, 15, 1], width: 3.5 },
+        labels: { field: "ESAZ", minScale: 0, size: 16, bold: true }
       },
       {
-        key: "middle", title: "Middle zones", short: "Middle zone",
+        key: "middle", title: "Middle School Zones", short: "Middle School zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/4",
         nameField: "DisplayName", idField: "MSAZID", studentField: "MSAZID", zoneTab: "Middle", levels: ["Middle"], levelLabel: "middle school",
         visible: false, zoneGroup: true,
-        style: { fill: [122, 229, 130, 0.08], outline: [122, 229, 130, 1], width: 2 },
-        labels: { field: "MSAZ", minScale: 160000 }
+        style: { fill: [0, 0, 0, 0.02], outline: [15, 15, 15, 1], width: 3.5 },
+        labels: { field: "MSAZ", minScale: 0, size: 16, bold: true }
       },
       {
-        key: "high", title: "High zones", short: "High zone",
+        key: "high", title: "High School Zones", short: "High School zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/5",
         nameField: "DisplayName", idField: "HSAZID", studentField: "HSAZID", zoneTab: "High", levels: ["High"], levelLabel: "high school",
         visible: false, zoneGroup: true,
-        style: { fill: [255, 111, 181, 0.08], outline: [255, 111, 181, 1], width: 2 },
-        labels: { field: "HSAZ", minScale: 160000 }
+        style: { fill: [0, 0, 0, 0.02], outline: [15, 15, 15, 1], width: 3.5 },
+        labels: { field: "HSAZ", minScale: 0, size: 16, bold: true }
       },
       {
         key: "planning", title: "Planning units", short: "Planning unit",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/6",
         nameField: "PU", namePrefix: "Planning unit ",
-        visible: false,
-        style: { fill: [255, 255, 255, 0.02], outline: [255, 255, 255, 0.9], width: 1.2, dash: true },
-        labels: { field: "PU", minScale: 100000 }
+        visible: false, zoneGroup: true,
+        style: { fill: [0, 0, 0, 0.02], outline: [220, 38, 38, 1], width: 3.5 },
+        labels: { field: "PU", minScale: 0, size: 18, bold: true, color: [220, 38, 38, 1], haloColor: [20, 20, 20, 1] }
       }
     ],
 
@@ -835,17 +838,28 @@ require([
       where: a.labels.where || null,
       labelPlacement: "always-horizontal",
       minScale: a.labels.minScale || 0,
-      symbol: { type: "text", color: [247, 247, 247, 1], haloColor: [38, 38, 38, 1], haloSize: 1.5, font: { size: 10 } }
+      symbol: { type: "text", color: a.labels.color || [247, 247, 247, 1], haloColor: a.labels.haloColor || [38, 38, 38, 1], haloSize: 1.5, font: { size: a.labels.size || 10, weight: a.labels.bold ? "bold" : "normal" } }
     }] : null;
-    const renderer = a.classes ? classRenderer(a) : {
-      type: "simple",
-      symbol: { type: "simple-fill", color: s.fill, outline: { color: s.outline, width: s.width, style: s.dash ? "dash" : "solid" } }
-    };
+    const outlineSymbol = { type: "simple-fill", color: s.fill, outline: { color: s.outline, width: s.width, style: s.dash ? "dash" : "solid" } };
+    // Zone/planning-unit layers share one identical symbol across every feature, which makes the
+    // 2D renderer treat touching polygons as one group and dissolve their shared interior edges,
+    // leaving only the outer silhouette. Keying the renderer to each feature's own id (even though
+    // every value maps to the same symbol) forces each polygon's border to draw independently.
+    const renderer = a.classes ? classRenderer(a) : a.zoneGroup ? {
+      type: "unique-value",
+      valueExpression: "$feature." + (a.idField || a.nameField),
+      uniqueValueInfos: [],
+      defaultSymbol: outlineSymbol
+    } : { type: "simple", symbol: outlineSymbol };
     a.layer = new FeatureLayer({
       url: a.url, title: a.title, outFields: ["*"], popupEnabled: false, visible: !!a.visible,
       renderer: renderer,
       labelingInfo: lab,
-      labelsVisible: !!lab
+      labelsVisible: !!lab,
+      // Zone/PU polygons are small relative to the full-extent view; the default display
+      // generalization snaps out the tiny gaps between neighboring shapes at that zoom,
+      // which is what was making shared interior borders vanish. Turn it off for these.
+      generalizeGeometriesForDisplay: !a.zoneGroup
     });
     return a;
   });
@@ -865,13 +879,40 @@ require([
   const sketchGL = new GraphicsLayer({ title: "Sketch", listMode: "hide" });
   const flashGL = new GraphicsLayer({ title: "Flash", listMode: "hide" });
 
+  // Fill-and-boundary areas (like Developments) sit low in the draw order; outline-only
+  // areas (school zones, planning units) draw above them so their borders are never
+  // covered, with points and selection graphics always on top of everything.
+  const fillAreas = areas.filter((a) => !a.zoneGroup && a.key !== "planning");
+  const outlineAreas = areas.filter((a) => a.zoneGroup || a.key === "planning");
   const map = new EsriMap({
     basemap: C.basemap || "hybrid",
     layers: [parcelsL]
-      .concat(areas.slice().reverse().map((a) => a.layer))
-      .concat([boundaryL, addressesL, studentsL, shapesGL, hoverGL, sketchGL, flashGL])
+      .concat(fillAreas.slice().reverse().map((a) => a.layer))
+      .concat([boundaryL])
+      .concat(outlineAreas.map((a) => a.layer))
+      .concat([addressesL, studentsL, shapesGL, hoverGL, sketchGL, flashGL])
       .filter(Boolean)
   });
+
+  // The "hybrid" (and some other) basemaps are built from a base imagery layer plus a
+  // separate reference layer (roads, place labels, admin lines) that ArcGIS always draws
+  // above every operational layer, by design, so labels stay legible. That reference
+  // layer's own linework was sitting directly on top of our zone/PU outlines. Pull it out
+  // of the basemap and re-insert it into our own stack, below the zone/PU layers, so our
+  // boundaries draw over it instead of under it. Re-run whenever the basemap changes.
+  function deferReferenceLayer() {
+    const bm = map.basemap;
+    if (!bm) return;
+    bm.load().then(() => {
+      if (map.basemap !== bm || !bm.referenceLayers || !bm.referenceLayers.length) return;
+      const moved = bm.referenceLayers.removeAll();
+      const beforeLayer = outlineAreas[0] && outlineAreas[0].layer;
+      const beforeIndex = beforeLayer ? map.layers.indexOf(beforeLayer) : map.layers.length;
+      moved.forEach((lyr, i) => map.add(lyr, beforeIndex + i));
+    }).catch(() => {});
+  }
+  deferReferenceLayer();
+  reactiveUtils.watch(() => map.basemap, deferReferenceLayer);
 
   const startExtent = C.initialExtent ? new Extent(C.initialExtent) : null;
   const view = new MapView({
@@ -984,11 +1025,11 @@ require([
     state.source = key;
     [...$("sourceList").children].forEach((b) => b.classList.toggle("active", b.dataset.k === key));
     const a = areaByKey[key];
+    areas.forEach((o) => { if (o.zoneGroup && o !== a) o.layer.visible = false; });
     if (a) {
       a.layer.visible = true;
-      if (a.zoneGroup) areas.forEach((o) => { if (o.zoneGroup && o !== a) o.layer.visible = false; });
-      $("sourceHint").textContent = "Click any " + a.short.toLowerCase() + " on the map to count what is inside it.";
-      $("emptySource").textContent = a.short.toLowerCase();
+      $("sourceHint").textContent = "Click any " + (a.hintWord || a.short.toLowerCase()) + " on the map to count what is inside it.";
+      $("emptySource").textContent = a.hintWord || a.short.toLowerCase();
     } else {
       studentsL.visible = true;
       addressesL.visible = true;
@@ -1043,23 +1084,33 @@ require([
   });
 
   /* ---------------- Search ---------------- */
+  // Both sources are listed explicitly (instead of relying on includeDefaultSources) so the
+  // order is fixed at construction time: Local Addresses first, world geocoding second.
   new Search({
     view: view,
     container: "searchBox",
     allPlaceholder: "Search an address or place",
-    includeDefaultSources: true,
+    includeDefaultSources: false,
     popupEnabled: false,
-    sources: [{
-      layer: addressesL,
-      searchFields: [L.addresses.searchField],
-      displayField: L.addresses.searchField,
-      outFields: [L.addresses.searchField],
-      exactMatch: false,
-      name: "District addresses",
-      placeholder: "Search a district address",
-      zoomScale: 3000,
-      minSuggestCharacters: 2
-    }]
+    sources: [
+      {
+        layer: addressesL,
+        searchFields: [L.addresses.searchField],
+        displayField: L.addresses.searchField,
+        outFields: [L.addresses.searchField],
+        exactMatch: false,
+        name: "Local Addresses",
+        placeholder: "Search a local address",
+        zoomScale: 3000,
+        minSuggestCharacters: 2
+      },
+      {
+        url: "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+        singleLineFieldName: "SingleLine",
+        name: "ArcGIS World Geocoding Service",
+        placeholder: "Search an address or place"
+      }
+    ]
   });
 
   /* ---------------- Querying ---------------- */
@@ -1138,7 +1189,7 @@ require([
     try { hit = await view.hitTest(e, { include: hitTestLayers() }); } catch (err) { return; }
     const g = hit.results.map((r) => r.graphic).find((gr) => gr && gr.layer);
     if (!g) {
-      if (a) toast("No " + a.short.toLowerCase() + " there. Click inside a shape.");
+      if (a) toast("No " + (a.hintWord || a.short.toLowerCase()) + " there. Click inside a shape.");
       else toast(view.scale > (L.students.minScale || Infinity) ? "Zoom in to see and pick points." : "No point there. Click directly on a point.");
       return;
     }
@@ -1483,7 +1534,7 @@ require([
     catch (e) { toast("Copy was blocked by the browser."); }
   });
 
-  $("clearBtn").addEventListener("click", () => { resetSelection(); renderAll(); });
+  $("clearBtn").addEventListener("click", () => { resetSelection(); renderAll(); home.go().catch(() => {}); });
 
   /* ---------------- Mobile panels ---------------- */
   $("toggleTools").addEventListener("click", () => {
