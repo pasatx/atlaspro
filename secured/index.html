@@ -487,7 +487,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
         <g class="ea-dots"></g>
         <path d="M66 46 l16 8 -7 2 -2 7z" class="ea-cursor"/>
       </svg>
-      <p>Click a <b id="emptySource">development</b> on the map, or draw a polygon, to count the students and addresses inside it.</p>
+      <p>Click <span id="emptyArticle">a</span> <b id="emptySource">development</b> on the map, or draw a polygon, to count the students and addresses inside it.</p>
     </div>
 
     <div class="insights" id="insights" hidden>
@@ -1174,13 +1174,16 @@ require([
     areas.forEach((o) => { if (o.zoneGroup && o !== a) o.layer.visible = false; });
     if (a) {
       a.layer.visible = true;
-      $("sourceHint").textContent = "Click any " + (a.hintWord || a.short.toLowerCase()) + " on the map to count what is inside it.";
-      $("emptySource").textContent = a.hintWord || a.short.toLowerCase();
+      const word = a.hintWord || a.short.toLowerCase();
+      $("sourceHint").textContent = "Click any " + word + " on the map to count what is inside it.";
+      $("emptySource").textContent = word;
+      $("emptyArticle").textContent = /^[aeiou]/i.test(word) ? "an" : "a";
     } else {
       studentsL.visible = true;
       addressesL.visible = true;
       $("sourceHint").textContent = "Zoom in, then click a single student or address point.";
       $("emptySource").textContent = "point";
+      $("emptyArticle").textContent = "a";
     }
     hoverGL.removeAll();
   }
