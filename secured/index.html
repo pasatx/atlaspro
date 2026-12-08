@@ -601,7 +601,7 @@ tbody tr:hover { background: rgba(0, 166, 224, 0.08); }
       </button>
       <h1>How to use Atlas Pro</h1>
       <ol class="steps">
-        <li><b>Choose what to select by.</b> Pick Development, a school zone, Planning unit, or Points in the left panel. That layer appears on the map.</li>
+        <li><b>Choose what to select by.</b> Pick Development, a school zone, Planning Unit, or Points in the left panel. That layer appears on the map.</li>
         <li><b>Click or draw.</b> With the Click tool, click any shape. Or choose Polygon to draw your own area: click to add corners and double-click to finish.</li>
         <li><b>Read the numbers.</b> The right panel shows students and addresses, then students by grade, by school level, and by attendance zone.</li>
         <li><b>Build up a selection.</b> Turn on Add to selection, or hold Shift, to combine several areas.</li>
@@ -690,18 +690,18 @@ window.ATLAS_CONFIG = {
           { label: "Apartment, Existing", values: ["Apartment,Existing"], fill: [255,255,28] },
           { label: "Apartment, Planned", values: ["Apartment,Planned"], fill: [120,0,0], hatch: [[255,211,127], 3, 8], inner: [110,110,110,1] },
           { label: "Condo, Developing", values: ["Condo,Developing"], fill: [56,168,0] },
-          { label: "Single-family, Existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
-          { label: "Subdivision / townhome, Developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
-          { label: "Industrial / commercial", values: ["Industrial,Developing","Industrial,Existing","Industrial,Planned","Commercial,<Null>","Commercial,Developing","Commercial,Existing","Commercial,Planned"], fill: [71,60,39] },
+          { label: "Single-Family, Existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
+          { label: "Subdivision / Townhome, Developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
+          { label: "Industrial / Commercial", values: ["Industrial,Developing","Industrial,Existing","Industrial,Planned","Commercial,<Null>","Commercial,Developing","Commercial,Existing","Commercial,Planned"], fill: [71,60,39] },
           { label: "Institutional", values: ["Institutional,Developing","Institutional,Existing","Institutional,Planned"], fill: [92,31,150] },
           { label: "Park", values: ["Park,Existing","Park,Developing","Park,Planned"], fill: [255,255,255], pattern: "park" },
           { label: "School, Existing", values: ["School,Existing"], fill: [255,0,197] },
           { label: "School, Planned", values: ["School,Planned"], fill: [255,190,232], hatch: [[255,0,197], 3, 8] },
-          { label: "Senior multifamily, Existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
-          { label: "Subdivision / condo / townhome, Planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
-          { label: "Senior single-family, Existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
-          { label: "Senior multifamily, Planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
-          { label: "Senior single-family, Planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
+          { label: "Senior Multifamily, Existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
+          { label: "Subdivision / Condo / Townhome, Planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
+          { label: "Senior Single-Family, Existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
+          { label: "Senior Multifamily, Planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
+          { label: "Senior Single-Family, Planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
           { label: "Landmark", values: ["Landmark"], fill: [255,210,96], outline: "landmark" }
         ],
         patterns: {
@@ -713,7 +713,7 @@ window.ATLAS_CONFIG = {
         }
       },
       {
-        key: "elementary", title: "Elementary School Zones", short: "Elementary School zone",
+        key: "elementary", title: "Elementary School Zones", short: "Elementary School Zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/3",
         nameField: "DisplayName", idField: "ESAZID", studentField: "ESAZID", zoneTab: "Elementary", levels: ["Early Education", "Elementary"], levelLabel: "elementary",
         visible: false, zoneGroup: true,
@@ -721,7 +721,7 @@ window.ATLAS_CONFIG = {
         labels: { field: "ESAZ", minScale: 0, size: 16, bold: true }
       },
       {
-        key: "middle", title: "Middle School Zones", short: "Middle School zone",
+        key: "middle", title: "Middle School Zones", short: "Middle School Zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/4",
         nameField: "DisplayName", idField: "MSAZID", studentField: "MSAZID", zoneTab: "Middle", levels: ["Middle"], levelLabel: "middle school",
         visible: false, zoneGroup: true,
@@ -729,7 +729,7 @@ window.ATLAS_CONFIG = {
         labels: { field: "MSAZ", minScale: 0, size: 16, bold: true }
       },
       {
-        key: "high", title: "High School Zones", short: "High School zone",
+        key: "high", title: "High School Zones", short: "High School Zone",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/5",
         nameField: "DisplayName", idField: "HSAZID", studentField: "HSAZID", zoneTab: "High", levels: ["High"], levelLabel: "high school",
         visible: false, zoneGroup: true,
@@ -737,9 +737,9 @@ window.ATLAS_CONFIG = {
         labels: { field: "HSAZ", minScale: 0, size: 16, bold: true }
       },
       {
-        key: "planning", title: "Planning units", short: "Planning unit",
+        key: "planning", title: "Planning Units", short: "Planning Unit",
         url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/6",
-        nameField: "PU", namePrefix: "Planning unit ",
+        nameField: "PU", namePrefix: "Planning Unit ",
         visible: false, zoneGroup: true,
         style: { fill: [0, 0, 0, 0.02], outline: [220, 38, 38, 1], width: 3.5 },
         labels: { field: "PU", minScale: 0, size: 18, bold: true, color: [220, 38, 38, 1], haloColor: [20, 20, 20, 1] }
@@ -748,7 +748,7 @@ window.ATLAS_CONFIG = {
 
     boundary: {
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/AtlasPro_Private_Demo/FeatureServer/7",
-      title: "District boundary",
+      title: "District Boundary",
       style: { outline: [255, 255, 0, 1], width: 2.75 }
     },
 
