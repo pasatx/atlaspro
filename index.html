@@ -1231,7 +1231,12 @@ require([
   });
 
   // Hover name + outline
-  let hoverPending = false, lastMove = null;
+  let hoverPending = false, lastMove = null, pointerOnMap = true;
+  // Hide the hover box as soon as the cursor moves onto a panel or any other window over the map
+  document.addEventListener("pointermove", (e) => {
+    pointerOnMap = !!view.surface && view.surface.contains(e.target);
+    if (!pointerOnMap) { $("tooltip").classList.remove("on"); hoverGL.removeAll(); view.container.style.cursor = ""; }
+  }, true);
   view.on("pointer-move", (e) => {
     lastMove = e;
     if (hoverPending) return;
@@ -1243,6 +1248,7 @@ require([
       if (state.tool !== "click") { tip.classList.remove("on"); return; }
       let hit;
       try { hit = await view.hitTest(ev, { include: hitTestLayers() }); } catch (err) { return; }
+      if (!pointerOnMap) return;
       const g = hit.results.map((r) => r.graphic).find((gr) => gr && gr.layer);
       hoverGL.removeAll();
       if (!g) { tip.classList.remove("on"); view.container.style.cursor = ""; return; }
